@@ -39,10 +39,12 @@ function ContactFormInner() {
   const formRef = useRef<HTMLFormElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
-  // ?type=video などで種類を事前に選ぶ
+  // ?type=video などで種類を事前に選ぶ。広告掲載の年間契約（?type=ad&plan=annual）は内容も入れておく
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get('type');
+    const q = new URLSearchParams(window.location.search);
+    const t = q.get('type');
     if (t && inquiryTypes.some((i) => i.id === t)) setV((s) => ({ ...s, type: t }));
+    if (t === 'ad' && q.get('plan') === 'annual') setV((s) => ({ ...s, subject: s.subject || '広告掲載の年間契約（年4回）について' }));
   }, []);
 
   const type = inquiryTypes.find((t) => t.id === v.type);

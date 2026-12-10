@@ -98,6 +98,7 @@ export function Header() {
           <div className="mt-8 grid gap-3">
             <Link href="/shop" className="rounded-full bg-sea-deep py-4 text-center text-paper">ショップを見る</Link>
             <Link href="/memory-movie" className="rounded-full border border-charcoal py-4 text-center">思い出ムービーを相談する</Link>
+            <Link href="/dayori/advertise" className="py-3 text-center text-sm text-ink-2 underline">中島だより 広告掲載スポンサー募集</Link>
           </div>
         </nav>
       </div>

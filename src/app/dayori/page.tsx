@@ -206,6 +206,18 @@ export default function DayoriPage() {
 
       <SupportSection />
 
+      {/* 広告掲載スポンサー募集への案内 */}
+      <Container className="pb-12">
+        <Reveal className="grid gap-6 rounded-xl bg-sea-deep p-8 text-paper sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <p className="eyebrow text-paper/70">Sponsor</p>
+            <p className="mincho mt-2 text-[clamp(20px,2.4vw,28px)] leading-relaxed">広告掲載スポンサーを募集しています</p>
+            <p className="mt-2 text-sm leading-relaxed text-paper/80">企業・店舗・個人事業主・団体の皆さまへ。1/8ページ 3,000円から、年4回の年間契約もあります。</p>
+          </div>
+          <ButtonLink href="/dayori/advertise" variant="light">広告掲載のご案内を見る</ButtonLink>
+        </Reveal>
+      </Container>
+
       <Container className="pb-24">
         <Reveal className="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-charcoal p-8">
           <p className="flex items-center gap-3"><HandHeart className="size-6 text-sea" strokeWidth={1.4} aria-hidden />取材・掲載のご相談、写真のご提供もお待ちしています。</p>

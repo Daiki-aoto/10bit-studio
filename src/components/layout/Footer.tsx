@@ -19,6 +19,7 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm md:grid-cols-1">
               {nav.map((n) => <li key={n.href}><Link href={n.href} className="link-line">{n.ja}</Link></li>)}
               <li><Link href="/cart" className="link-line">{PAYMENTS === 'links' ? '購入方法' : 'カート'}</Link></li>
+              <li><Link href="/dayori/advertise" className="link-line">中島だより 広告掲載のご案内</Link></li>
             </ul>
           </nav>
           <ul className="space-y-2 text-sm">
