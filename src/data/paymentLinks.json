@@ -126,7 +126,7 @@
       "rateHandover": "shr_1Ue2PVBH1CErKcp5Uc22Rnen"
     }
   },
-  "updatedAt": "2026-11-21T01:47:53.344Z",
+  "updatedAt": "2026-12-13T08:40:59.190Z",
   "live": {
     "shippingRate": "shr_1UZJbfBOGvkwutWlzg3evSAZ",
     "single": {
@@ -244,6 +244,14 @@
         "product": "prod_VadHUU1jjLTiAE",
         "price": "price_1UZS1NBOGvkwutWl6RAIHmuD"
       }
+    },
+    "calendar": {
+      "id": "plink_1Um8L1BOGvkwutWllYrKKFHP",
+      "url": "https://buy.stripe.com/fZubJ053XcMV9zMbNeffy0u",
+      "product": "prod_Vnjo18jkA4WBRB",
+      "price": "price_1Um8L0BOGvkwutWlgvFVe2QQ",
+      "rateLetterpack": "shr_1Um8KzBOGvkwutWlHe4vrvwu",
+      "rateHandover": "shr_1Um8KzBOGvkwutWlTR9aHwvS"
     }
   }
 }

@@ -21,7 +21,7 @@ import s11 from '@/assets/calendar/spread-11.jpg';
 import s12 from '@/assets/calendar/spread-12.jpg';
 
 /** 販売中か（印刷が届いたら true にして公開する） */
-export const CALENDAR_ON_SALE = false;
+export const CALENDAR_ON_SALE = true;
 
 /** 1回の注文で買える冊数。販売は30部（2026-11-21 本人決定）。Stripe は「注文の回数」でしか上限を数えられないため、
  *  1回1冊・注文30件までにして、30部ちょうどで止まるようにしている（scripts/stripe-payment-links.mjs の CALENDAR_LIMIT）。 */
