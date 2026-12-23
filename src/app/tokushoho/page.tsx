@@ -3,10 +3,11 @@ import { site, profile } from '@/data/site';
 import { postcardPrice, SHIPPING_FEE, payment, shipTiming, returns } from '@/data/pricing';
 import { ContactLink, LegalPage, LegalSection, LegalTable } from '@/components/ui/LegalPage';
 import { calendar, CALENDAR_ON_SALE, CALENDAR_SHIPPING, calendarShipTiming } from '@/data/calendar';
+import { adSizes, adPayment, adCancel, adServiceTiming, INVOICE_NUMBER } from '@/data/advertising';
 
 export const metadata: Metadata = {
   title: '特定商取引法に基づく表記',
-  description: `${site.brand} のポストカード販売・制作サービスについての、特定商取引法に基づく表記です。`,
+  description: `${site.brand} のポストカード販売・中島だよりの広告掲載・制作サービスについての、特定商取引法に基づく表記です。`,
 };
 
 const yen = (n: number) => `${n.toLocaleString()}円`;
@@ -14,7 +15,7 @@ const onRequest = '請求があった場合には、遅滞なく開示いたし�
 
 export default function TokushohoPage() {
   return (
-    <LegalPage en="Legal" title="特定商取引法に基づく表記" updated="2026年11月8日 制定">
+    <LegalPage en="Legal" title="特定商取引法に基づく表記" updated="2026年11月8日 制定／2026年12月23日 改定">
       <LegalSection title="事業者について">
         <LegalTable rows={[
           { label: '販売事業者', value: `${site.brand}（屋号）` },
@@ -22,6 +23,7 @@ export default function TokushohoPage() {
           { label: '所在地', value: onRequest },
           { label: '電話番号', value: onRequest },
           { label: 'お問い合わせ', value: <><ContactLink />よりご連絡ください。内容を確認し、メールでお返事します。</> },
+          { label: '適格請求書発行事業者 登録番号', value: INVOICE_NUMBER },
         ]} />
       </LegalSection>
 
@@ -58,6 +60,17 @@ export default function TokushohoPage() {
           { label: 'お支払いの時期', value: '1回の応援はお申し込み時。毎月の応援は、お申し込み日を基準に毎月自動でお支払いいただきます。' },
           { label: 'お礼・お届け', value: '1回の応援は、お礼のメッセージをメールでお送りします（品物のお届けはありません）。毎月の応援は、新しい号が出るたびに（年4回）中島だよりを定形郵便でお送りします。' },
           { label: '解約・返金', value: <>毎月の応援は、<ContactLink />からご連絡いただければ、次回以降のお支払いを止めます。お支払い済みの応援の返金はお受けできません。</> },
+        ]} />
+      </LegalSection>
+
+      <LegalSection title="中島だよりへの広告掲載について">
+        <LegalTable rows={[
+          { label: '掲載料金（税込）', value: <>{adSizes.map((a) => `${a.label}：1号ごと ${yen(a.once)}／年間契約（年4回）${yen(a.annual)}`).map((t) => <span key={t} className="block">{t}</span>)}広告デザインの制作費は、掲載料金とは別にお見積もりします。</> },
+          { label: 'お支払い方法', value: <><span className="block">{adPayment.card}</span><span className="block">{adPayment.bank}</span></> },
+          { label: 'お支払いの時期', value: 'クレジットカードはお手続きの時。銀行振込は、請求メールの送信から7日以内。' },
+          { label: '役務の提供時期', value: adServiceTiming },
+          { label: 'キャンセル・返金', value: <>{adCancel.map((c) => <span key={c} className="block">{c}</span>)}</> },
+          { label: '適格請求書', value: adPayment.invoice },
         ]} />
       </LegalSection>
 

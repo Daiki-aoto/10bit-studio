@@ -29,3 +29,8 @@ export const linkFor = (id: string) => (id === SET_ID ? setAllLink() : singleLin
 
 /** 2027 NAKAJIMA PHOTO CALENDAR の支払いリンク */
 export const calendarLink = () => links.calendar?.url ?? null;
+
+/** 中島だよりの広告掲載料（サイズID × 1号ごと/年間）の支払いリンク */
+type AdLinks = Record<string, { once?: Link; annual?: Link }>;
+export const adLink = (sizeId: string, plan: 'once' | 'annual') =>
+  ((links as Set & { ad?: AdLinks }).ad?.[sizeId]?.[plan] as { url: string } | null | undefined)?.url ?? null;

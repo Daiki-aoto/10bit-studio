@@ -294,6 +294,57 @@ async function ensureRate(existingId, name, amount) {
   console.log(`✓ カレンダー ${CALENDAR.price}円（送料：レターパックライト ${CALENDAR.letterpack}円／中島で受け取り 0円${CALENDAR_LIMIT ? `／上限 ${CALENDAR_LIMIT}件` : ''}）`);
 }
 
+// ---- 中島だより 広告掲載料（2026-12-23 本人決定）----
+// 料金は src/data/advertising.ts の adSizes と同じ値（税込）。4サイズ × 1号ごと/年間（年4回分を一括）= 8本。
+// 相談の前でも後でも払える。決済画面で「お店・会社の名前（必須）」「掲載を希望する号（任意）」と電話番号を聞く。
+const AD_SIZES = [
+  ['eighth', '1/8ページ', 3000, 10000],
+  ['quarter', '1/4ページ', 5000, 18000],
+  ['half', '1/2ページ', 10000, 36000],
+  ['full', '1ページ', 20000, 72000],
+];
+{
+  const prevAd = prevMode.ad ?? {};
+  result.ad = {};
+  for (const [id, label, once, annual] of AD_SIZES) {
+    result.ad[id] = {};
+    for (const [plan, amount, planLabel] of [['once', once, '1号ごとの掲載（1回）'], ['annual', annual, '年間契約（年4回掲載・一括払い）']]) {
+      const k = `ad-${id}-${plan}`;
+      const price = await ensurePrice(k, `中島だより 広告掲載 ${label}・${planLabel}`, '中島だより（愛媛県松山市・中島の地域情報誌）への広告掲載料（税込）', amount, prevAd[id]?.[plan]);
+      const params = {
+        line_items: [{ price: price.price, quantity: 1 }],
+        phone_number_collection: { enabled: true },
+        billing_address_collection: 'auto',
+        submit_type: 'pay',
+        custom_fields: [
+          { key: 'shop', label: { type: 'custom', custom: 'お店・会社・団体の名前（個人の方はお名前）' }, type: 'text', optional: false },
+          { key: 'issue', label: { type: 'custom', custom: '掲載を希望する号（例：2027 春号）' }, type: 'text', optional: true },
+        ],
+        custom_text: { submit: { message: 'お支払い完了後、ご登録のメールアドレスに領収書が届きます。原稿や掲載号については、数日以内にメールでご連絡します。' } },
+        metadata: { product: k, source: 'github-pages' },
+        payment_intent_data: { metadata: { product: k }, description: `中島だより 広告掲載料（${label}・${plan === 'once' ? '1号ごと' : '年間契約'}）` },
+        after_completion: site
+          ? { type: 'redirect', redirect: { url: `${site}/dayori/advertise/thanks/` } }
+          : { type: 'hosted_confirmation', hosted_confirmation: { custom_message: 'お申し込みありがとうございます。原稿や掲載号について、数日以内にメールでご連絡します。' } },
+      };
+      let link;
+      const ex = prevAd[id]?.[plan];
+      if (ex?.id) {
+        const cur = await stripe.paymentLinks.retrieve(ex.id, { expand: ['line_items'] });
+        if (cur.line_items?.data?.[0]?.price?.id === price.price) {
+          const { line_items, ...updatable } = params;
+          link = await stripe.paymentLinks.update(ex.id, updatable);
+        } else {
+          await stripe.paymentLinks.update(ex.id, { active: false });
+        }
+      }
+      link ??= await stripe.paymentLinks.create(params);
+      result.ad[id][plan] = { id: link.id, url: link.url, ...price };
+    }
+    console.log(`✓ 広告 ${label}（1号ごと ${once}円／年間 ${annual}円）`);
+  }
+}
+
 const out = { ...prev, [mode]: result, updatedAt: new Date().toISOString() };
 writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
 console.log(`\n${mode === 'live' ? '本番' : 'テスト'}用の支払いリンクを ${OUT} に保存しました${site ? `（決済後の戻り先：${site}/cart/success/）` : ''}`);

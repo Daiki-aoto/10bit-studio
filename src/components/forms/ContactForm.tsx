@@ -89,7 +89,7 @@ function ContactFormInner() {
             <div className="flex flex-col gap-3 rounded-lg border border-sea/40 bg-sea-soft/60 p-5 sm:flex-row sm:items-center sm:justify-between" role="note">
               <p className="text-sm leading-relaxed">{route.text}</p>
               <Link href={route.href} className={btn('primary', 'shrink-0 min-h-11 px-5 text-sm')}>
-                {v.type === 'memory' ? '専用フォームへ' : 'ページを見る'}<ArrowRight className="size-4" />
+                {v.type === 'memory' || v.type === 'ad' ? '専用フォームへ' : 'ページを見る'}<ArrowRight className="size-4" />
               </Link>
             </div>
           )}

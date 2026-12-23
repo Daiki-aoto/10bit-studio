@@ -124,9 +124,67 @@
       "price": "price_1Ue3PABH1CErKcp5MgVyE2Gc",
       "rateLetterpack": "shr_1Ue2PVBH1CErKcp5NV9lzhAR",
       "rateHandover": "shr_1Ue2PVBH1CErKcp5Uc22Rnen"
+    },
+    "ad": {
+      "eighth": {
+        "once": {
+          "id": "plink_1UpkG3BH1CErKcp5u15qhkCP",
+          "url": "https://buy.stripe.com/test_dRm28qamJgZ5a1z7Wt8IU0k",
+          "product": "prod_VrTCbgDq1jzx7i",
+          "price": "price_1UpkG3BH1CErKcp5M2eAgxyK"
+        },
+        "annual": {
+          "id": "plink_1UpkG4BH1CErKcp5tAyS1FBg",
+          "url": "https://buy.stripe.com/test_8x23cuamJeQXgpX4Kh8IU0l",
+          "product": "prod_VrTCkST5Fmh2Ij",
+          "price": "price_1UpkG4BH1CErKcp5RCG06sv0"
+        }
+      },
+      "quarter": {
+        "once": {
+          "id": "plink_1UpkG5BH1CErKcp51x3cuTD8",
+          "url": "https://buy.stripe.com/test_5kQ6oGgL7cIP5Lj6Sp8IU0m",
+          "product": "prod_VrTCXuv61K4oON",
+          "price": "price_1UpkG4BH1CErKcp5NQwN7mcp"
+        },
+        "annual": {
+          "id": "plink_1UpkG5BH1CErKcp54w2nax5A",
+          "url": "https://buy.stripe.com/test_9B68wOgL7eQXddL5Ol8IU0n",
+          "product": "prod_VrTCkdixdtjnte",
+          "price": "price_1UpkG5BH1CErKcp52YuCDpPZ"
+        }
+      },
+      "half": {
+        "once": {
+          "id": "plink_1UpkG6BH1CErKcp5p31Dj2UD",
+          "url": "https://buy.stripe.com/test_bJe00ibqN6kr5Lja4B8IU0o",
+          "product": "prod_VrTCh2X8MIs2Aw",
+          "price": "price_1UpkG6BH1CErKcp5pXIoZh4u"
+        },
+        "annual": {
+          "id": "plink_1UpkG7BH1CErKcp55LC6N57H",
+          "url": "https://buy.stripe.com/test_7sY4gy66tbEL6PnfoV8IU0p",
+          "product": "prod_VrTCCvOZ8o5hyj",
+          "price": "price_1UpkG7BH1CErKcp5oyHVIaiz"
+        }
+      },
+      "full": {
+        "once": {
+          "id": "plink_1UpkG8BH1CErKcp5DcxzdVVi",
+          "url": "https://buy.stripe.com/test_fZu14mcuReQXa1z90x8IU0q",
+          "product": "prod_VrTCBJ8Ca9lQrc",
+          "price": "price_1UpkG7BH1CErKcp55eiLaHHr"
+        },
+        "annual": {
+          "id": "plink_1UpkG9BH1CErKcp5IwgDIew9",
+          "url": "https://buy.stripe.com/test_5kQdR8dyVfV1gpXa4B8IU0r",
+          "product": "prod_VrTCto50M8dv0u",
+          "price": "price_1UpkG8BH1CErKcp5tV07oPHq"
+        }
+      }
     }
   },
-  "updatedAt": "2026-12-13T08:40:59.190Z",
+  "updatedAt": "2026-12-23T08:14:57.212Z",
   "live": {
     "shippingRate": "shr_1UZJbfBOGvkwutWlzg3evSAZ",
     "single": {
@@ -252,6 +310,64 @@
       "price": "price_1Um8L0BOGvkwutWlgvFVe2QQ",
       "rateLetterpack": "shr_1Um8KzBOGvkwutWlHe4vrvwu",
       "rateHandover": "shr_1Um8KzBOGvkwutWlTR9aHwvS"
+    },
+    "ad": {
+      "eighth": {
+        "once": {
+          "id": "plink_1UpkhDBOGvkwutWlT5YgDDvp",
+          "url": "https://buy.stripe.com/5kQbJ0fIBdQZaDQ2cEffy0v",
+          "product": "prod_VrTeAqy3bSUaEp",
+          "price": "price_1UpkhCBOGvkwutWlpTj5ybV3"
+        },
+        "annual": {
+          "id": "plink_1UpkhDBOGvkwutWlfpvrVlfA",
+          "url": "https://buy.stripe.com/4gM8wOfIBfZ7fYa2cEffy0w",
+          "product": "prod_VrTeHjDMrJfYMB",
+          "price": "price_1UpkhDBOGvkwutWltKVh6Zlm"
+        }
+      },
+      "quarter": {
+        "once": {
+          "id": "plink_1UpkhEBOGvkwutWl3FQ98XDv",
+          "url": "https://buy.stripe.com/9B614m2VP9AJ7rEaJaffy0x",
+          "product": "prod_VrTeKt8gg71w9h",
+          "price": "price_1UpkhEBOGvkwutWltcZGDR0b"
+        },
+        "annual": {
+          "id": "plink_1UpkhFBOGvkwutWlcCw7gF1J",
+          "url": "https://buy.stripe.com/8x214mgMFeV3bHUbNeffy0y",
+          "product": "prod_VrTeXL2HXoysCH",
+          "price": "price_1UpkhFBOGvkwutWlCf0UxFON"
+        }
+      },
+      "half": {
+        "once": {
+          "id": "plink_1UpkhGBOGvkwutWlFQGu8MmV",
+          "url": "https://buy.stripe.com/4gM14m7c5cMVbHU5oQffy0z",
+          "product": "prod_VrTeWEIdHmQFXg",
+          "price": "price_1UpkhGBOGvkwutWlng8Mp57N"
+        },
+        "annual": {
+          "id": "plink_1UpkhHBOGvkwutWlpA9F2qK5",
+          "url": "https://buy.stripe.com/00w5kC0NHaENdQ2bNeffy0A",
+          "product": "prod_VrTe27YaGKUv3o",
+          "price": "price_1UpkhHBOGvkwutWloI0vRZn7"
+        }
+      },
+      "full": {
+        "once": {
+          "id": "plink_1UpkhIBOGvkwutWlmWMqReoC",
+          "url": "https://buy.stripe.com/3cIcN4fIB4gp8vI3gIffy0B",
+          "product": "prod_VrTeJSK8i3U0ZB",
+          "price": "price_1UpkhHBOGvkwutWlcY19IVs9"
+        },
+        "annual": {
+          "id": "plink_1UpkhJBOGvkwutWl6LUW4I0O",
+          "url": "https://buy.stripe.com/14A7sK9kd28h27k2cEffy0C",
+          "product": "prod_VrTeBHxplQi3iJ",
+          "price": "price_1UpkhIBOGvkwutWlu2Uhzdwm"
+        }
+      }
     }
   }
 }

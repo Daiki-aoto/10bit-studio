@@ -1,6 +1,6 @@
 /**
  * 送信処理の窓口。
- *   - 思い出ムービー・お問い合わせ : Web3Forms 経由でメール通知（サーバー不要。キーは site.ts の FORM_ACCESS_KEY）
+ *   - 思い出ムービー・お問い合わせ・広告掲載の申し込み : Web3Forms 経由でメール通知（サーバー不要。キーは site.ts の FORM_ACCESS_KEY）
  *   - 注文 : サーバー版（/api/order）。GitHub Pages では支払いリンクを使うため通らない
  * 画面側は { ok, id } を受け取るだけなので、差し替えても UI は変更不要。
  */
@@ -12,6 +12,7 @@ export type FormPayload = { name: string; email: string; rows: Record<string, st
 const SUBJECT: Record<Exclude<SubmitKind, 'order'>, string> = {
   contact: 'お問い合わせ',
   'memory-movie': '思い出ムービーのご相談',
+  ad: '中島だより 広告掲載のお申し込み・ご相談',
 };
 
 async function sendForm(kind: Exclude<SubmitKind, 'order'>, p: FormPayload, id: string) {
@@ -35,10 +36,10 @@ async function sendForm(kind: Exclude<SubmitKind, 'order'>, p: FormPayload, id: 
   if (!res.ok || !data.success) throw new Error(String(res.status));
 }
 
-export type SubmitKind = 'order' | 'memory-movie' | 'contact';
+export type SubmitKind = 'order' | 'memory-movie' | 'contact' | 'ad';
 export type SubmitResult = { ok: true; id: string; demo: boolean } | { ok: false; message: string };
 
-const PREFIX: Record<SubmitKind, string> = { order: 'OD', 'memory-movie': 'MM', contact: 'CT' };
+const PREFIX: Record<SubmitKind, string> = { order: 'OD', 'memory-movie': 'MM', contact: 'CT', ad: 'AD' };
 
 function makeId(kind: SubmitKind) {
   const d = new Date();

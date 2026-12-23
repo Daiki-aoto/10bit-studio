@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ['', '/about', '/shop', '/postcards', '/postcards/set', '/memory-movie', '/video-production', '/contact',
-    '/dayori', '/dayori/archive', '/dayori/advertise', '/tokushoho', '/privacy', ...(CALENDAR_ON_SALE ? ['/calendar'] : []), ...publishedIssues().map((i) => `/dayori/${i.slug}`),
+    '/dayori', '/dayori/archive', '/dayori/advertise', '/dayori/advertise/apply', '/tokushoho', '/privacy', ...(CALENDAR_ON_SALE ? ['/calendar'] : []), ...publishedIssues().map((i) => `/dayori/${i.slug}`),
     ...postcards.map((p) => `/postcards/${p.id}`)];
   return paths.map((p) => ({ url: `${site.url}${p}/` }));
 }

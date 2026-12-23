@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { AtSign } from 'lucide-react';
+import { AtSign, CreditCard, Landmark, ReceiptText } from 'lucide-react';
 import { site } from '@/data/site';
-import { adMedia, adSizes, ANNUAL_TIMES, adMerits, adFlow, adFaq, adPhotos, adContact, yen } from '@/data/advertising';
+import { adMedia, adSizes, ANNUAL_TIMES, adMerits, adFlow, adFaq, adPhotos, adContact, adPayment, adCancel, INVOICE_NUMBER, yen } from '@/data/advertising';
+import { adLink } from '@/data/paymentLinks';
 import { Reveal, RiseText } from '@/components/ui/Reveal';
-import { ButtonLink, Container, SectionHeading } from '@/components/ui/primitives';
+import { ButtonLink, Container, SectionHeading, btn } from '@/components/ui/primitives';
 import { AdSizeImage } from '@/components/dayori/AdSizeImage';
 
 export const metadata: Metadata = {
   title: '広告掲載スポンサー募集 — 中島だより',
-  description: '愛媛県松山市・中島の地域情報誌「中島だより」に広告を掲載してくださる企業・店舗・個人事業主・団体を募集しています。1/8ページ 3,000円から。年4回の年間契約もあります。',
+  description: '愛媛県松山市・中島の地域情報誌「中島だより」に広告を掲載してくださる企業・店舗・個人事業主・団体を募集しています。1/8ページ 3,000円（税込）から。年4回の年間契約もあります。クレジットカード・銀行振込でお支払いいただけます。',
 };
 
 /** 問い合わせボタン2つ（ページ内で何度か使う） */
@@ -36,7 +37,7 @@ export default function AdvertisePage() {
                 <p>中島だよりは、愛媛県松山市・中島を拠点に、島の人々の暮らしや文化、歴史、地域の魅力を紹介する無料の地域情報誌です。</p>
                 <p>島で暮らす人々の声や、地域に根付く仕事、日々の営みを記録し、中島の魅力を島内外の読者へ届けています。</p>
               </div>
-              <p className="mt-6 font-latin text-lg text-charcoal lining-nums">1/8ページ <span className="text-3xl font-semibold">{yen(adSizes[0].once)}</span> から</p>
+              <p className="mt-6 font-latin text-lg text-charcoal lining-nums">1/8ページ <span className="text-3xl font-semibold">{yen(adSizes[0].once)}</span> から<span className="ml-1 font-sans text-sm text-ink-2">（税込）</span></p>
               <div className="mt-8"><ContactButtons /></div>
             </Reveal>
           </div>
@@ -83,7 +84,7 @@ export default function AdvertisePage() {
       <section id="price" className="scroll-mt-20 bg-sand/50 py-20 sm:py-28">
         <Container>
           <SectionHeading en="Size & Price" ja="広告サイズと掲載料金"
-            lead={<>1号ごとの掲載と、年4回の掲載をまとめて申し込む年間契約があります。<br className="hidden sm:inline" />図は A4 の誌面に対する広告の大きさの<b className="font-medium text-charcoal">サイズイメージ</b>です（実際の配置は掲載号ごとにご相談します）。</>} />
+            lead={<>料金はすべて税込です。1号ごとの掲載と、年4回の掲載をまとめて申し込む年間契約があります。<br className="hidden sm:inline" />図は A4 の誌面に対する広告の大きさの<b className="font-medium text-charcoal">サイズイメージ</b>です（実際の配置は掲載号ごとにご相談します）。</>} />
 
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {adSizes.map((s, i) => {
@@ -99,6 +100,11 @@ export default function AdvertisePage() {
                   <div className="mt-6 border-t border-line pt-5">
                     <p className="text-[13px] text-ink-2">1号ごとの掲載</p>
                     <p className="mt-1 font-latin text-3xl font-semibold tabular-nums lining-nums">{yen(s.once)}<span className="ml-1 font-sans text-sm font-normal text-ink-2">／1回</span></p>
+                    {adLink(s.id, 'once') && (
+                      <a href={adLink(s.id, 'once')!} className={btn('primary', 'mt-3 min-h-11 w-full px-4 text-sm')}>
+                        <CreditCard className="size-4" aria-hidden />カードで払う<span className="sr-only">（{s.label}・1号ごと {yen(s.once)}）</span>
+                      </a>
+                    )}
                   </div>
 
                   <div className="mt-5 rounded-lg bg-sea-deep p-4 text-paper">
@@ -106,6 +112,11 @@ export default function AdvertisePage() {
                     <p className="mt-2"><span className="inline-block whitespace-nowrap rounded-full bg-paper px-2.5 py-0.5 text-[12px] font-medium text-sea-deep">{yen(save)} お得</span></p>
                     <p className="mt-1 font-latin text-3xl font-semibold tabular-nums lining-nums">{yen(s.annual)}<span className="ml-1 font-sans text-sm font-normal text-paper/80">／年{ANNUAL_TIMES}回</span></p>
                     <p className="mt-2 text-[12px] leading-relaxed text-paper/80">1回あたり {yen(s.annual / ANNUAL_TIMES)}<br />1号ごとに{ANNUAL_TIMES}回だと <s>{yen(fourTimes)}</s></p>
+                    {adLink(s.id, 'annual') && (
+                      <a href={adLink(s.id, 'annual')!} className={btn('light', 'mt-3 min-h-11 w-full px-4 text-sm')}>
+                        <CreditCard className="size-4" aria-hidden />カードで払う<span className="sr-only">（{s.label}・年間契約 {yen(s.annual)}）</span>
+                      </a>
+                    )}
                   </div>
                 </Reveal>
               );
@@ -124,7 +135,40 @@ export default function AdvertisePage() {
               ))}
             </ul>
           </Reveal>
-          <p className="mt-6 text-sm leading-relaxed text-ink-2">表示しているのは掲載料金です。広告デザインの制作は、掲載料金とは別にご相談・お見積もりします。</p>
+          <p className="mt-6 text-sm leading-relaxed text-ink-2">表示しているのは掲載料金（税込）です。広告デザインの制作は、掲載料金とは別にご相談・お見積もりします。</p>
+        </Container>
+      </section>
+
+      {/* お支払い方法 */}
+      <section id="payment" className="scroll-mt-20 py-20 sm:py-28">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_1.8fr]">
+          <div>
+            <SectionHeading en="Payment" ja="お支払い方法" />
+            <Reveal className="mt-6 text-sm leading-relaxed text-ink-2">
+              <p>ご相談の前でも後でも、カードでお支払いいただけます。まだ決まっていないことがあれば、先に<Link href={adContact.consult} className="link-line">申し込み・相談フォーム</Link>からご連絡ください。</p>
+            </Reveal>
+          </div>
+          <div>
+            <ul className="grid gap-4">
+              {[
+                { Icon: CreditCard, title: 'クレジットカード', text: adPayment.card },
+                { Icon: Landmark, title: '銀行振込', text: adPayment.bank },
+                { Icon: ReceiptText, title: '適格請求書（インボイス）', text: adPayment.invoice },
+              ].map(({ Icon, title, text }) => (
+                <Reveal as="li" key={title} className="flex gap-4 rounded-xl border border-line p-5">
+                  <Icon className="mt-0.5 size-5 shrink-0 text-sea" strokeWidth={1.5} aria-hidden />
+                  <div><p className="font-medium">{title}</p><p className="mt-1 text-sm leading-relaxed text-ink-2">{text.replace(/^[^：]+：/, '')}</p></div>
+                </Reveal>
+              ))}
+            </ul>
+            <Reveal className="mt-8">
+              <h3 className="text-sm font-medium">キャンセル・返金について</h3>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2">
+                {adCancel.map((c) => <li key={c}>{c}</li>)}
+              </ul>
+              <p className="mt-4 text-[13px] text-ink-3">登録番号 {INVOICE_NUMBER} ／ <Link href="/tokushoho" className="underline">特定商取引法に基づく表記</Link></p>
+            </Reveal>
+          </div>
         </Container>
       </section>
 
@@ -206,7 +250,7 @@ export default function AdvertisePage() {
           <Reveal>
             <p className="eyebrow text-paper/70">Contact</p>
             <h2 className="mincho mt-3 text-[clamp(24px,3.4vw,36px)] leading-relaxed">中島の魅力を、<br className="sm:hidden" />一緒に届けませんか？</h2>
-            <p className="mx-auto mt-6 max-w-xl leading-loose text-paper/85">サイズや掲載号、ご予算のことなど、まだ決まっていなくても大丈夫です。お問い合わせフォームから、お気軽にご相談ください。内容を確認し、メールでお返事します。</p>
+            <p className="mx-auto mt-6 max-w-xl leading-loose text-paper/85">サイズや掲載号、ご予算のことなど、まだ決まっていなくても大丈夫です。申し込み・相談フォームから、お気軽にご連絡ください。内容を確認し、メールでお返事します。</p>
             <div className="mt-10 flex justify-center"><ContactButtons dark /></div>
             <p className="mt-8 text-sm text-paper/75">
               Instagram の DM でもご相談いただけます
