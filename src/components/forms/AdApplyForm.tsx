@@ -2,7 +2,9 @@
 
 /**
  * 中島だより 広告掲載の申し込み・相談フォーム（2026-12-23 オーナーと決めた11項目）。
- * 送信は Web3Forms（他のフォームと同じ）。?plan=annual / ?size=eighth などで最初から選んでおける。
+ * 送信先：Google Apps Script（応募者一覧に保存・受付メール・通知。src/lib/adApi.ts）。
+ * Apps Script のURLが未設定か、届かなかったときは Web3Forms でメール通知だけ行う。
+ * ?plan=annual / ?size=eighth などで最初から選んでおける。
  */
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -12,6 +14,7 @@ import { DEMO_MODE, FORMS_LIVE } from '@/data/site';
 import { FormsNotice } from './FormsNotice';
 import { rules, validate } from '@/lib/validation';
 import { submit } from '@/lib/submit';
+import { adApiReady, adPost } from '@/lib/adApi';
 import { btn } from '@/components/ui/primitives';
 import { ChoiceGroup, ConfirmList, Steps, TextArea, TextField, focusFirstError } from './fields';
 import { Done } from './Done';
@@ -40,12 +43,13 @@ const invoiceOptions = [
 ];
 const labelOf = (opts: readonly { value: string; label: string }[], v: string) => opts.find((o) => o.value === v)?.label ?? '';
 
-type Values = { shop: string; person: string; email: string; tel: string; size: string; plan: string; issue: string; manuscript: string; pay: string; invoice: string; details: string };
-const empty: Values = { shop: '', person: '', email: '', tel: '', size: '', plan: '', issue: '', manuscript: '', pay: '', invoice: '', details: '' };
+type Values = { shop: string; person: string; email: string; email2: string; tel: string; size: string; plan: string; issue: string; manuscript: string; pay: string; invoice: string; details: string };
+const empty: Values = { shop: '', person: '', email: '', email2: '', tel: '', size: '', plan: '', issue: '', manuscript: '', pay: '', invoice: '', details: '' };
 const schema = {
   shop: [rules.required('お店・会社・団体の名前'), rules.maxLen('お店・会社・団体の名前', 80)],
   person: [rules.required('ご担当者のお名前'), rules.maxLen('ご担当者のお名前', 50)],
   email: [rules.email],
+  email2: [rules.required('メールアドレス（確認）')],
   tel: [rules.telOptional],
   size: [rules.select('広告のサイズ')],
   plan: [rules.select('掲載のしかた')],
@@ -67,6 +71,7 @@ function Inner() {
   const [sendErr, setSendErr] = useState('');
   const [doneId, setDoneId] = useState('');
   const [botcheck, setBotcheck] = useState(false);
+  const [viaApi, setViaApi] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -82,7 +87,14 @@ function Inner() {
     if (errors[k]) setErrors((e) => ({ ...e, [k]: validate({ ...v, [k]: val }, { [k]: schema[k as keyof typeof schema] })[k] }));
   };
   const onInput = (k: keyof Values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => set(k)(e.target.value);
-  const onBlur = (k: keyof typeof schema) => () => setErrors((e) => ({ ...e, [k]: validate(v, { [k]: schema[k] })[k] }));
+  /** 入力チェック（確認用メールアドレスが一致するかも見る） */
+  const check = (vals: Values, keys?: (keyof typeof schema)[]) => {
+    const sc = keys ? Object.fromEntries(keys.map((k) => [k, schema[k]])) : schema;
+    const errs = validate(vals, sc) as Partial<Record<keyof Values, string>>;
+    if ((!keys || keys.includes('email2')) && !errs.email2 && vals.email2.trim() && vals.email2.trim().toLowerCase() !== vals.email.trim().toLowerCase()) errs.email2 = 'メールアドレスが一致しません。もう一度ご確認ください';
+    return errs;
+  };
+  const onBlur = (k: keyof typeof schema) => () => setErrors((e) => ({ ...e, [k]: check(v, [k])[k] }));
   const goTop = () => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   const rows = {
@@ -101,17 +113,25 @@ function Inner() {
 
   const toConfirm = (e: React.FormEvent) => {
     e.preventDefault();
-    const errs = validate(v, schema);
+    const errs = check(v);
     setErrors(errs);
     if (Object.values(errs).some(Boolean)) { requestAnimationFrame(() => focusFirstError(formRef.current)); return; }
     setStep(1); goTop();
   };
   const send = async () => {
     setSending(true); setSendErr('');
+    // 1) Apps Script（一覧に保存・受付メール）→ 2) だめなら Web3Forms（メール通知だけ）
+    if (adApiReady) {
+      const r = await adPost('apply', {
+        shop: v.shop, person: v.person, email: v.email.trim(), tel: v.tel, size: rows.広告のサイズ, plan: rows.掲載のしかた, issue: v.issue,
+        manuscript: rows.広告の原稿, pay: rows.希望するお支払い方法, invoice: rows['適格請求書（インボイス）'], applyNote: v.details, botcheck,
+      });
+      if (r.ok) { setSending(false); setViaApi(true); setDoneId(r.id); setStep(2); goTop(); return; }
+    }
     const res = await submit('ad', { name: `${v.shop}（${v.person}）`, email: v.email, botcheck, rows });
     setSending(false);
     if (!res.ok) { setSendErr(res.message); return; }
-    setDoneId(res.id); setStep(2); goTop();
+    setViaApi(false); setDoneId(res.id); setStep(2); goTop();
   };
 
   return (
@@ -124,6 +144,7 @@ function Inner() {
             <TextField name="shop" label="お店・会社・団体の名前" hint="個人の方はお名前" required autoComplete="organization" value={v.shop} onChange={onInput('shop')} onBlur={onBlur('shop')} error={errors.shop} placeholder="中島商店" />
             <TextField name="person" label="ご担当者のお名前" required autoComplete="name" value={v.person} onChange={onInput('person')} onBlur={onBlur('person')} error={errors.person} placeholder="中島 花子" />
             <TextField name="email" label="メールアドレス" required type="email" inputMode="email" autoComplete="email" value={v.email} onChange={onInput('email')} onBlur={onBlur('email')} error={errors.email} placeholder="hanako@example.com" />
+            <TextField name="email2" label="メールアドレス（確認）" hint="まちがい防止のため、もう一度入力してください" required type="email" inputMode="email" autoComplete="email" value={v.email2} onChange={onInput('email2')} onBlur={onBlur('email2')} error={errors.email2} placeholder="hanako@example.com" onPaste={(e) => e.preventDefault()} />
             <TextField name="tel" label="電話番号" type="tel" inputMode="tel" autoComplete="tel" value={v.tel} onChange={onInput('tel')} onBlur={onBlur('tel')} error={errors.tel} placeholder="089-000-0000" />
           </div>
           <ChoiceGroup name="size" label="広告のサイズ" required value={v.size} onChange={set('size')} options={sizeOptions} columns={2} error={errors.size} />
@@ -160,7 +181,7 @@ function Inner() {
         <Done id={doneId} title="お申し込み・ご相談を受け付けました" kind="受付番号"
           lines={[
             `${v.person} 様、ありがとうございます。`,
-            '内容を確認し、数日以内にメールでご連絡します。',
+            viaApi ? '受付メールをお送りしました。メールにある「ヒアリングシート」へのご回答をお願いします（5〜10分ほど）。' : '内容を確認し、数日以内にメールでご連絡します。',
             v.pay === 'card' ? 'カードでのお支払いは、広告ページの料金表にある「カードで払う」からお手続きいただけます。' : v.pay === 'bank' ? '銀行振込の振込先と請求金額は、ご相談のあとメールでお知らせします。' : 'お支払い方法は、ご相談のときに一緒に決めましょう。',
           ]}
           onReset={() => { setV(empty); setErrors({}); setStep(0); goTop(); }} resetLabel="別の内容で送る">

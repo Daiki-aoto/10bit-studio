@@ -73,6 +73,12 @@ export const adContact = {
   annual: '/dayori/advertise/apply?plan=annual',
 };
 
+/**
+ * 広告の受付・ヒアリング用 Google Apps Script の公開URL（server/ad-hearing-gas/Code.gs を公開したもの）。
+ * 秘密の情報ではない（受付の窓口）。空のあいだは、申し込みは Web3Forms でメール通知だけ、ヒアリングシートは「準備中」。
+ */
+export const AD_GAS_URL: string = 'https://script.google.com/macros/s/AKfycbyA4zx_onRL9Uxfq6WsFq1l3QZpxITGX2VbMv-mPRgfGAnLhJjUbLnjB4sBx4aYC-lo/exec';
+
 /** 適格請求書発行事業者の登録番号（2026-12-23 オーナー回答。国税庁の公表サイトで公開されている情報） */
 export const INVOICE_NUMBER = 'T9810188095191';
 
